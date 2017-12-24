@@ -4,7 +4,7 @@ This module offers 3 different types of pie chart:
 3. multidonut: a pie chart consisting of multiple rings, each of which represents a series of data.
 
 ## Data
-All three pie charts share the same basic data structure. Each category (piece of pie) is an object with a `label` and a `count` and all categories in a single series are stored in an array. For the first two pie types (simplepie and simpledonut), that fully describes the data structure. For example, the following data structure describes a single-series dataset with four categories (Accession, Breeder's Cross, Recombinant Inbred Line, and Cultivated Variety) that can be used with either simplepie or simpledonut.
+All three pie charts share the same basic data structure. Each category (piece of pie) is an object with a `label` and a `count` and all categories in a single series are stored in an array. For the first two pie types (simplepie and simpledonut), that fully describes the data structure. For example, the following data structure describes a **single-series dataset** with four categories (Accession, Breeder's Cross, Recombinant Inbred Line, and Cultivated Variety) that can be used with either `simplepie` or `simpledonut`.
 
 ```php
       var simplePieData = [
@@ -27,7 +27,7 @@ All three pie charts share the same basic data structure. Each category (piece o
       ];
 ```
 
-For multi-series a similar data structure is used. Each series is an object in an array with the keys `label`, which is the name of the series, and `parts`, which is an array of the same format used by `simplepie` and `simpledonut`. For example, the following dataset describes 3 series of data (allele counts for MarkerA, MarkerB and MarkerC) with each series consisting of 2-3 categories (GG, AA, AG). By combining these data into a single, multi-ring pie chart, researchers can easily see the difference in allele counts between markers.
+For a **multi-series dataset** a similar data structure is used. Each series is an object in an array with the keys `label`, which is the name of the series, and `parts`, which is an array of the same format used by `simplepie` and `simpledonut`. For example, the following dataset describes 3 series of data (allele counts for MarkerA, MarkerB and MarkerC) with each series consisting of 2-3 categories (GG, AA, AG). By combining these data into a single, multi-ring pie chart, researchers can easily see the difference in allele counts between markers.
 
 ```php
       var multiDonutData = [
@@ -57,8 +57,40 @@ For multi-series a similar data structure is used. Each series is an object in a
       ];
 ```
 
-These data structures are simple, yet powerful and can be easily built from a single SQL query. 
-[Insert Coding Example here showing how to select data from a materialized view.]
+These data structures are simple, yet powerful and can be easily built from a single SQL query. For example, the following coding example, pulls all records from the organism_feature_counts materialized view for the "Tripalus" organism and assembles it into a single series dataset.
+
+```php
+<?php
+// The name of the materialized view to pull results from.
+$mview_name = 'organism_feature_count';
+// The name of the column in that materialized view containing the human-readable label
+// for the category.
+$label_column = 'feature_type';
+// The name of the column in that materialized view containing the value for that category.
+$count_column = 'num_features';
+// The name of the column in that materialized view to filter results on.
+$filter_column = 'genus';
+// The value of the filter_column for this particular chart.
+$filter_value = 'Tripalus';
+
+// The Query to pull out the results. This query uses the values set above to make it more generic.
+$query = "SELECT $label_column as label, $count_column as count 
+          FROM {" . $mview_name . "} 
+          WHERE $filter_column = :filter_value";
+$resource = chado_query($query, array(':filter_value' => $filter_value));
+
+// Store the dataset for use in the chart as $data.
+$data = array();
+foreach ($resource as $r) {
+  $data[] = array(
+    'label' => $r->label,
+    'count' => $r->count,
+  );
+}
+?>
+```
+
+This is best done in a preprocess field so that the results can be added to Drupal Javascript settings as shown here: https://github.com/tripal/tripald3/wiki#how-to-draw-a-chart.
 
 ## Customization Options
 [Add a couple of paragraphs describing how options are supplied when drawing figures.]
