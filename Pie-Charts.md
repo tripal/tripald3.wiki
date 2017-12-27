@@ -90,10 +90,32 @@ foreach ($resource as $r) {
 ?>
 ```
 
-This is best done in a preprocess field so that the results can be added to Drupal Javascript settings as shown here: https://github.com/tripal/tripald3/wiki#how-to-draw-a-chart.
+This is best done in a preprocess field so that the results can be added to Drupal Javascript settings as [documented here](https://github.com/tripal/tripald3/wiki#how-to-draw-a-chart).
 
 ## Customization Options
-[Add a couple of paragraphs describing how options are supplied when drawing figures.]
+Figures are drawn by passing options to tripald3.drawFigure(). In addition to a number of general options such as `height`, `width`, etc (see documentation [here](https://github.com/tripal/tripald3/wiki#general-options)), you can also pass chart-specific options through the `chartOptions` key as shown in the following example (chart-specific option: `maxRadius`). 
+
+```html
+      // The following code uses the Tripal D3 module to draw a multi-series chart
+      // and attach it to an #tripald3-multidonut element.
+      // Notice that the data for the pie chart is passed in directly.
+      tripalD3.drawFigure(
+        multiDonutData,
+        {
+          // General Options which apply to all charts.
+          "chartType" : "multidonut",
+          "elementId": "tripald3-multidonut",
+          "height": 250,
+          "width": 650,
+          "title": "Comparison of allele calls across 3 FBA-1 markers",
+          "legend": "The above chart shows the allele ratios for three separate markers assaying the FBA-1 (fictional but amazing) gene.",
+          // All chart-specific options should be passed in through the chartOptions object.
+          "chartOptions": {
+            "maxRadius": 200,
+          },
+        }
+      );
+```
 
 ### Single-series Pie Chart (simplepie)
 The following options are supported for a simple pie chart:
