@@ -95,7 +95,7 @@ This is best done in a preprocess field so that the results can be added to Drup
 ## Customization Options
 Figures are drawn by passing options to tripald3.drawFigure(). In addition to a number of general options such as `height`, `width`, etc (see documentation [here](https://github.com/tripal/tripald3/wiki#general-options)), you can also pass chart-specific options through the `chartOptions` key as shown in the following example (chart-specific option: `maxRadius`). 
 
-```html
+```javascript
       // The following code uses the Tripal D3 module to draw a multi-series chart
       // and attach it to an #tripald3-multidonut element.
       // Notice that the data for the pie chart is passed in directly.
