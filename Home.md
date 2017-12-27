@@ -95,4 +95,4 @@ The following options are supported for all charts:
        - margin: an object with 'top', 'right','bottom','left' keys.
            Values are in pixels and all four keys must be set.
 
-**While only the `elementId` is required, it is highly recommended you also provide the `title` and `legend` for all charts to fully explain the chart to your users.**
+**While only the `chartType` is required, it is highly recommended you also provide the `elementId`, `title` and `legend` for all charts to fully explain the chart to your users.**
