@@ -71,4 +71,4 @@ function demo_my_example_preprocess(&$variables) {
 4. There is no step #4. You're done!
 
 ### General Options
-[Document the general options here].
+The following options are supported for all charts:
