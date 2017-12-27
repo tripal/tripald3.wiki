@@ -123,7 +123,35 @@ The following options are supported for a simple pie chart:
  - labelPadding: the number of pixels between the series labels and the right edge of the pie chart.
  - drawKey: whether or not to draw the key; default is "true".
 
-[Add some examples]
+The following example (from the demo), draws a simple pie chart. It uses all the chart-specific defaults and the site-specific color-scheme chosen in the Tripal D3 configuration.
+
+```html
+<div id="tripald3-simplepie" class="tripald3-diagram">
+  <!-- Javascript will add the Simple Pie Chart, Title and Figure legend here -->
+</div>
+
+<script type="text/javascript">
+  Drupal.behaviors.tripalD3demoSimplePie = {
+    attach: function (context, settings) {
+      // The following code uses the Tripal D3 module to draw a pie chart
+      // and attach it to an #tripald3-simplepie element.
+      // Notice that the data for the pie chart is passed in directly.
+      tripalD3.drawFigure(
+        simplePieData,
+        {
+          "chartType" : "simplepie",
+          "elementId": "tripald3-simplepie",
+          "height": 250,
+          "width": 500,
+          "keyPosition": "right",
+          "title": "Proportion of <em>Tripalus databasica</em> Germplasm Types",
+          "legend": "The above pie chart depicts the ratio of germplasm types available for <em>Tripalus databasica</em>.",
+        }
+      );
+    }
+  };
+</script>
+```
 
 ### Single-series Donut Chart (simpledonut)
 The following options are supported for a simple pie chart:
@@ -133,8 +161,35 @@ The following options are supported for a simple pie chart:
  - labelPadding: the number of pixels between the series labels and the right edge of the pie chart.
  - drawKey: whether or not to draw the key; default is "true".
 
-[Add some examples]
+The following example (from the demo), draws a simple donut chart. It uses all the chart-specific defaults and the site-specific color-scheme chosen in the Tripal D3 configuration.
 
+```html
+<div id="tripald3-simpledonut" class="tripald3-diagram">
+  <!-- Javascript will add the Simple Donut Chart, Title and Figure legend here -->
+</div>
+
+<script type="text/javascript">
+  Drupal.behaviors.tripalD3demoSimplePie = {
+    attach: function (context, settings) {
+      // The following code uses the Tripal D3 module to draw a donut pie chart
+      // and attach it to an #tripald3-simpledonut element.
+      // Notice that the data for the donut pie chart is passed in directly.
+      tripalD3.drawFigure(
+        simplePieData,
+        {
+          "chartType" : "simpledonut",
+          "elementId": "tripald3-simpledonut",
+          "height": 250,
+          "width": 500,
+          "keyPosition": "left",
+          "title": "Proportion of <em>Tripalus databasica</em> Germplasm Types",
+          "legend": "The above pie chart depicts the ratio of germplasm types available for <em>Tripalus databasica</em>.",
+        }
+      );
+    }
+  };
+</script>
+```
 
 ### Multi-series Pie Chart (multidonut)
 The following options are supported for a simple pie chart:
@@ -144,4 +199,33 @@ The following options are supported for a simple pie chart:
  - labelPadding: the number of pixels between the series labels and the right edge of the pie chart.
  - drawKey: whether or not to draw the key; default is "true".
 
-[Add some examples]
+The following example (from the demo), draws a multi-series pie chart. It uses all the chart-specific defaults and the site-specific color-scheme chosen in the Tripal D3 configuration.
+
+```html
+<div id="tripald3-multidonut" class="tripald3-diagram">
+  <!-- Javascript will add the Multiple Series Donut Chart, Title and Figure legend here -->
+</div>
+
+<script type="text/javascript">
+  Drupal.behaviors.tripalD3demoMultiDonut = {
+    attach: function (context, settings) {
+      // The following code uses the Tripal D3 module to draw a multi-series chart
+      // and attach it to an #tripald3-multidonut element.
+      // Notice that the data for the pie chart is passed in directly.
+      tripalD3.drawFigure(
+        multiDonutData,
+        {
+          "chartType" : "multidonut",
+          "elementId": "tripald3-multidonut",
+          "height": 250,
+          "width": 650,
+          "keyPosition": "right",
+          "title": "Comparison of allele calls across 3 FBA-1 markers",
+          "legend": "The above chart shows the allele ratios for three seperate markers assaying the FBA-1 (fictional but amazing) gene.",
+          "key": {"title": "Alleles"},
+        }
+      );
+    }
+  };
+</script>
+```
