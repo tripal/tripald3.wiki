@@ -72,3 +72,27 @@ function demo_my_example_preprocess(&$variables) {
 
 ### General Options
 The following options are supported for all charts:
+   - chartType: the type of chart to draw; (REQUIRED)
+       one of pedigree, simplepie, simpledonut, multidonut, simplebar.
+   - elementId : The ID of the HTML element the diagram should be attached to.
+   - width: The width of the drawing canvas (including key and margins) in pixels.
+   - height: The height of the drawing canvas (including key and margins) in pixels.
+   - title: the title of the figure diagram.
+   - legend: a longer description of the diagram to be used as the figure
+        legend following the title. This should include all  relevant scientific
+        information as well as instructions on how to interact with the chart.
+   - margin: an object with 'top', 'right','bottom','left' keys. Values
+        are in pixels and all four keys must be set.
+   - chartOptions: an object containing options to be passed to the chart.
+       See chart documentation to determine what options are available.
+   - drawKey: whether or not to draw the key; default is "true".
+   - keyPosition: control the position of the key on your figure;
+       supported options include right (default) or left.
+   - keyWidth: the key is fixed width; default width is 250 (pixels).
+   - key: an object containing additional options for the key.
+       See "drawKey" function for all available options. Some include:
+       - title: the title of the key; default "Legend".
+       - margin: an object with 'top', 'right','bottom','left' keys.
+           Values are in pixels and all four keys must be set.
+
+**While only the `elementId` is required, it is highly recommended you also provide the `title` and `legend` for all charts to fully explain the chart to your users.**
